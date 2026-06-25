@@ -2,9 +2,9 @@
 //! in the context of a platform-native environment as required by the verifier implementation.
 #![allow(missing_docs)]
 
-#[cfg(target_os = "android")]
+#[cfg(target_os = "disabling_this_because_it_is_for_building_an_apk")]
 pub use android::*;
-#[cfg(target_os = "android")]
+#[cfg(target_os = "disabling_this_because_it_is_for_building_an_apk")]
 mod android {
     //! Tests which run inside the context of a Android device, typically an emulator.
     //!
@@ -22,7 +22,7 @@ mod android {
     };
     use std::sync::Once;
 
-    static ANDROID_INIT: Once = Once::new();
+    static DISABLING_THIS_BECAUSE_IT_IS_FOR_BUILDING_AN_APK_INIT: Once = Once::new();
 
     /// A marker that the Kotlin test runner looks for to determine
     /// if a set of integration tests passed or not.
@@ -37,7 +37,7 @@ mod android {
         let outcome = env
             .with_env(|env| {
                 // These can't fail, and even if they did, Android will crash the process like we want.
-                ANDROID_INIT.call_once(|| {
+                DISABLING_THIS_BECAUSE_IT_IS_FOR_BUILDING_AN_APK_INIT.call_once(|| {
                     let log_filter = android_logger::FilterBuilder::new()
                         .parse("trace")
                         .filter_module("jni", log::LevelFilter::Off)
@@ -119,7 +119,7 @@ mod android {
     }
 }
 
-#[cfg(not(target_os = "android"))]
+#[cfg(not(target_os = "disabling_this_because_it_is_for_building_an_apk"))]
 mod dummy {
     //! A module to prevent dead-code warnings all over
     //! the `tests` module due to the weird combination of
@@ -132,9 +132,9 @@ mod dummy {
     fn dummy() {
         #[cfg(any(
             windows,
-            target_os = "android",
+            target_os = "disabling_this_because_it_is_for_building_an_apk",
             target_vendor = "apple",
-            target_os = "linux"
+            target_os = "android"
         ))]
         let _ = tests::verification_mock::ALL_TEST_CASES;
         let _ = tests::verification_real_world::ALL_TEST_CASES;

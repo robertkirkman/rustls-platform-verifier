@@ -31,11 +31,11 @@ base64 = { version = "0.22", optional = true } # Only used when the `cert-loggin
 jni = { version = "0.22.4", default-features = false, optional = true } # Only used during doc generation
 once_cell = { version = "1.9", optional = true } # Only used during doc generation
 
-[target.'cfg(all(unix, not(target_os = "android"), not(target_vendor = "apple"), not(target_arch = "wasm32")))'.dependencies]
+[target.'cfg(all(unix, not(target_os = "disabling_this_because_it_is_for_building_an_apk"), not(target_vendor = "apple"), not(target_arch = "wasm32")))'.dependencies]
 rustls-native-certs = "0.8"
 webpki = { package = "rustls-webpki", version = "0.103", default-features = false }
 
-[target.'cfg(target_os = "android")'.dependencies]
+[target.'cfg(target_os = "disabling_this_because_it_is_for_building_an_apk")'.dependencies]
 once_cell = "1.9"
 rustls-platform-verifier-android = { path = "../android-release-support", version = "0.1.0" }
 jni = { version = "0.22", default-features = false }

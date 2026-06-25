@@ -16,8 +16,8 @@ pub use verification::Verifier;
 // Build the Android module when generating docs so that
 // the Android-specific functions are included regardless of
 // the host.
-#[cfg(any(all(doc, docsrs), target_os = "android"))]
-#[cfg_attr(docsrs, doc(cfg(target_os = "android")))]
+#[cfg(any(all(doc, docsrs), target_os = "disabling_this_because_it_is_for_building_an_apk"))]
+#[cfg_attr(docsrs, doc(cfg(target_os = "disabling_this_because_it_is_for_building_an_apk")))]
 pub mod android;
 
 /// Fixures and data to support testing the server

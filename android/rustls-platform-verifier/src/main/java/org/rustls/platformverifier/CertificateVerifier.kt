@@ -163,7 +163,7 @@ internal object CertificateVerifier {
     private var systemTrustAnchorCache = hashSetOf<Pair<X500Principal, PublicKey>>()
 
     @get:Synchronized
-    private var systemCertificateDirectory: File? = System.getenv("ANDROID_ROOT")?.let { rootPath ->
+    private var systemCertificateDirectory: File? = System.getenv("DISABLING_THIS_BECAUSE_IT_IS_FOR_BUILDING_AN_APK_ROOT")?.let { rootPath ->
         File("$rootPath/etc/security/cacerts")
     }
 

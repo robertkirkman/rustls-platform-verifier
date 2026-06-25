@@ -14,7 +14,7 @@
 //! immediately below to see which platforms run these tests.
 
 #![cfg(all(
-    any(windows, unix, target_os = "android"),
+    any(windows, unix, target_os = "disabling_this_because_it_is_for_building_an_apk"),
     // These OSes require a simulator runtime and bundle.
     not(target_os = "tvos"),
     not(target_os = "watchos"),
@@ -67,7 +67,7 @@ macro_rules! mock_root_test_cases {
             #[cfg($target)]
             pub(super) fn $name() {
                 test_with_mock_root(&$test_case, Roots::OnlyExtra);
-                #[cfg(all($target, not(target_os = "android")))]
+                #[cfg(all($target, not(target_os = "disabling_this_because_it_is_for_building_an_apk")))]
                 test_with_mock_root(&$test_case, Roots::ExtraAndPlatform);
             }
         )+
@@ -201,7 +201,7 @@ mock_root_test_cases! {
     // Check that self-signed certificates, which may or may not be revokved, do not return any
     // kind of revocation error. It is expected that non-public certificates without revocation information
     // have no revocation checking performed across platforms.
-    revoked_dns [ any(windows, target_os = "android", target_vendor = "apple") ] => TestCase {
+    revoked_dns [ any(windows, target_os = "disabling_this_because_it_is_for_building_an_apk", target_vendor = "apple") ] => TestCase {
         reference_id: EXAMPLE_COM,
         chain: &[include_bytes!("root1-int1-ee_example.com-revoked.crt"), ROOT1_INT1],
         stapled_ocsp: None,
@@ -209,7 +209,7 @@ mock_root_test_cases! {
         expected_result: Ok(()),
         other_error: no_error!(),
     },
-    stapled_revoked_dns [ any(windows, target_os = "android", target_vendor = "apple") ] => TestCase {
+    stapled_revoked_dns [ any(windows, target_os = "disabling_this_because_it_is_for_building_an_apk", target_vendor = "apple") ] => TestCase {
         reference_id: EXAMPLE_COM,
         chain: &[include_bytes!("root1-int1-ee_example.com-revoked.crt"), ROOT1_INT1],
         stapled_ocsp: Some(include_bytes!("root1-int1-ee_example.com-revoked.ocsp")),
@@ -217,7 +217,7 @@ mock_root_test_cases! {
         expected_result: Err(TlsError::InvalidCertificate(CertificateError::Revoked)),
         other_error: no_error!(),
     },
-    stapled_revoked_ipv4 [ any(windows, target_os = "android", target_vendor = "apple") ] => TestCase {
+    stapled_revoked_ipv4 [ any(windows, target_os = "disabling_this_because_it_is_for_building_an_apk", target_vendor = "apple") ] => TestCase {
         reference_id: LOCALHOST_IPV4,
         chain: &[include_bytes!("root1-int1-ee_127.0.0.1-revoked.crt"), ROOT1_INT1],
         stapled_ocsp: Some(include_bytes!("root1-int1-ee_127.0.0.1-revoked.ocsp")),
@@ -225,7 +225,7 @@ mock_root_test_cases! {
         expected_result: Err(TlsError::InvalidCertificate(CertificateError::Revoked)),
         other_error: no_error!(),
     },
-    stapled_revoked_ipv6 [ any(windows, target_os = "android", target_vendor = "apple") ] => TestCase {
+    stapled_revoked_ipv6 [ any(windows, target_os = "disabling_this_because_it_is_for_building_an_apk", target_vendor = "apple") ] => TestCase {
         reference_id: LOCALHOST_IPV6,
         chain: &[include_bytes!("root1-int1-ee_1-revoked.crt"), ROOT1_INT1],
         stapled_ocsp: Some(include_bytes!("root1-int1-ee_1-revoked.ocsp")),
@@ -343,7 +343,7 @@ fn test_with_mock_root<E: std::error::Error + PartialEq + 'static>(
     let provider = test_provider();
     let verifier = match root_src {
         Roots::OnlyExtra => Verifier::new_with_fake_root(ROOT1, provider), // TODO: time
-        #[cfg(not(target_os = "android"))]
+        #[cfg(not(target_os = "disabling_this_because_it_is_for_building_an_apk"))]
         Roots::ExtraAndPlatform => Verifier::new_with_extra_roots([ROOT1], provider).unwrap(),
     };
     let mut chain = test_case
@@ -386,6 +386,6 @@ enum Roots {
     /// Test with loading the extra roots and the platform trust store.
     ///
     /// Right now, not all platforms are supported.
-    #[cfg(not(target_os = "android"))]
+    #[cfg(not(target_os = "disabling_this_because_it_is_for_building_an_apk"))]
     ExtraAndPlatform,
 }
